@@ -1,0 +1,39 @@
+# Optional Blueprint: New + → Blueprint → connect this repo.
+# Or create Postgres + Docker Web Service manually in the dashboard.
+
+databases:
+  - name: mentorbridge-db
+    plan: free
+
+services:
+  - type: web
+    name: mentorbridge-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api-docs
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: mentorbridge-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: mentorbridge-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: mentorbridge-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: mentorbridge-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: mentorbridge-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JAVA_OPTS
+        value: -Xms256m -Xmx512m
